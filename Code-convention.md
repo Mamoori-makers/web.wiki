@@ -14,24 +14,24 @@
 - import문의 순서는 custom eslint rule에 따른다.
 
 ```tsx
-"import/order": [
-      "error",
+'import/order': [
+      'error',
       {
-        "groups": ["builtin", "external", "index", ["parent", "sibling"], "type"],
-        "pathGroups": [
+        groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'object', 'type'],
+        pathGroups: [
           {
-            "pattern": "react*",
-            "group": "external",
-            "position": "before"
-          }
+            pattern: '@/*',
+            group: 'internal',
+            position: 'after',
+          },
         ],
-        "newlines-between": "always",
-        "alphabetize": {
-          "order": "asc",
-          "caseInsensitive": true
-        }
-      }
-    ]
+        'newlines-between': 'always',
+        alphabetize: {
+          order: 'asc',
+          caseInsensitive: true,
+        },
+      },
+    ],
 ```
 
 ### export
@@ -73,27 +73,28 @@
 
 ## 3. Type Definition
 ### type alias를 기본적으로 사용한다.
-    - 이유 1. computed value를 사용할 수 있다.
+
+ - 이유 1. computed value를 사용할 수 있다.
         
-        ```tsx
-        type names = 'firstName' | 'lastName'
+```tsx
+type names = 'firstName' | 'lastName'
         
-        // type alias에서는 computed value 사용 가능 
-        type NameTypes = {
-          [key in names]: string 
-        }
-        
-        // interface에서는 computed value 사용 불가
-        interface NameInterface {
-          // error
-          [key in names]: string
-        }
-        
-        const yc: NameTypes = { firstName: 'hi', lastName: 'yc' }
-        ```
-        
-    - 이유 2. IDE에서 마우스 hover 시 미리보기를 더 잘 지원한다.
-    - 이유 3. 같은 이름으로 중복 선언할 수 없으므로 원치 않는 선언 병합을 막아준다.
+// type alias에서는 computed value 사용 가능 
+type NameTypes = {
+  [key in names]: string 
+}
+
+// interface에서는 computed value 사용 불가
+interface NameInterface {
+  // error
+  [key in names]: string
+}
+
+const yc: NameTypes = { firstName: 'hi', lastName: 'yc' }
+```
+    
+ - 이유 2. IDE에서 마우스 hover 시 미리보기를 더 잘 지원한다.
+ - 이유 3. 같은 이름으로 중복 선언할 수 없으므로 원치 않는 선언 병합을 막아준다.
 - 인터페이스가 필요한 경우, 인터페이스를 쓴다.
 ### Component의 Props 타입 지정 시 `Props` suffix를 붙인다.
 
