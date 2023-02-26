@@ -36,8 +36,8 @@
 
 ### export
 
-- export default는 가장 하단에 작성한다.
-- export는 변수 선언과 함께 작성한다.
+- 기본적으로 named export를 사용한다.
+- default export는 특이사항을 제외하고는 사용하지 않는다. 
 
 ## 2. Naming Convention
 
